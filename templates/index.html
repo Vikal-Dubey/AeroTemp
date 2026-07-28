@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroTemp | Atmospheric Intelligence Dashboard</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="theme-default">
+    <!-- Atmospheric Background Layers -->
+    <div class="sky-background"></div>
+    <div class="sky-overlay"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <i data-lucide="cloud-lightning" class="brand-icon"></i>
+                <h1>AeroTemp</h1>
+            </div>
+            <p class="tagline">Atmospheric Intelligence & Data Conversion Engine</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Search & Controls -->
+            <section class="control-panel glass-card">
+                <h2 class="panel-title"><i data-lucide="search"></i> Station Query</h2>
+                
+                <form id="search-form" class="search-form">
+                    <div class="input-wrapper">
+                        <i data-lucide="map-pin" class="input-icon"></i>
+                        <input type="text" id="city-input" placeholder="Search City (e.g. Jammu, London...)" required autocomplete="off">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Quick Queries -->
+                <div class="quick-queries">
+                    <h3>Quick Stations</h3>
+                    <div class="city-chips">
+                        <button class="city-chip" data-city="Jammu">Jammu</button>
+                        <button class="city-chip" data-city="London">London</button>
+                        <button class="city-chip" data-city="New York">New York</button>
+                        <button class="city-chip" data-city="Tokyo">Tokyo</button>
+                        <button class="city-chip" data-city="Paris">Paris</button>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Temperature Units Toggle -->
+                <div class="settings-panel">
+                    <h3>Display Units</h3>
+                    <div class="toggle-container">
+                        <span class="toggle-label">Celsius (°C)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="unit-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="toggle-label">Fahrenheit (°F)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Weather Presentation -->
+            <section class="weather-display-panel">
+                <!-- Weather Details Container -->
+                <div id="weather-card" class="weather-card glass-card loading">
+                    <!-- Loading skeleton/spinner -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Querying atmospheric data...</p>
+                    </div>
+
+                    <!-- Weather Info (Populated dynamically) -->
+                    <div class="weather-content hidden">
+                        <div class="weather-main-row">
+                            <div class="weather-visual">
+                                <div id="weather-icon-container" class="weather-icon-wrapper">
+                                    <!-- Dynamic SVG icon goes here -->
+                                    <i data-lucide="cloud-sun" class="weather-hero-icon"></i>
+                                </div>
+                                <span class="weather-condition" id="weather-desc">Scattered Clouds</span>
+                            </div>
+
+                            <div class="weather-temp-block">
+                                <div class="temp-wrapper">
+                                    <span class="temp-val" id="weather-temp">--</span>
+                                    <span class="temp-unit" id="weather-unit-lbl">°C</span>
+                                </div>
+                                <div class="city-name-wrapper">
+                                    <h2 class="city-name" id="weather-city">City Name</h2>
+                                    <span class="timestamp" id="weather-time">Last updated: Just now</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Specs Grid -->
+                        <div class="specs-grid">
+                            <div class="spec-card">
+                                <div class="spec-icon-wrapper hum">
+                                    <i data-lucide="droplet"></i>
+                                </div>
+                                <div class="spec-details">
+                                    <span class="spec-lbl">Humidity</span>
+                                    <span class="spec-val" id="weather-humidity">--%</span>
+                                </div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-icon-wrapper wind">
+                                    <i data-lucide="wind"></i>
+                                </div>
+                                <div class="spec-details">
+                                    <span class="spec-lbl">Wind Flow</span>
+                                    <span class="spec-val" id="weather-wind">-- km/h</span>
+                                </div>
+                            </div>
+                            <div class="spec-card">
+                                <div class="spec-icon-wrapper press">
+                                    <i data-lucide="gauge"></i>
+                                </div>
+                                <div class="spec-details">
+                                    <span class="spec-lbl">Pressure</span>
+                                    <span class="spec-val" id="weather-pressure">---- hPa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Data Exports -->
+            <section class="export-panel glass-card">
+                <h2 class="panel-title"><i data-lucide="download-cloud"></i> Export Engine</h2>
+                <p class="export-desc">Download parsed & processed weather structures dynamically structured in multiple schemas.</p>
+                
+                <div class="export-options">
+                    <!-- CSV Export Card -->
+                    <div class="export-card">
+                        <div class="file-icon csv">
+                            <i data-lucide="file-spreadsheet"></i>
+                            <span class="badge">CSV</span>
+                        </div>
+                        <div class="export-meta">
+                            <h4>Delimited Values</h4>
+                            <p>Flat table schema, ideal for DB imports.</p>
+                        </div>
+                        <a href="/download_csv" class="btn-download" id="btn-csv" download>
+                            <i data-lucide="download"></i> Download
+                        </a>
+                    </div>
+
+                    <!-- Excel Export Card -->
+                    <div class="export-card">
+                        <div class="file-icon excel">
+                            <i data-lucide="sheet"></i>
+                            <span class="badge">XLSX</span>
+                        </div>
+                        <div class="export-meta">
+                            <h4>Spreadsheet ML</h4>
+                            <p>Rich excel workbook format with formatting.</p>
+                        </div>
+                        <a href="/download_excel" class="btn-download" id="btn-excel" download>
+                            <i data-lucide="download"></i> Download
+                        </a>
+                    </div>
+
+                    <!-- XML Export Card -->
+                    <div class="export-card">
+                        <div class="file-icon xml">
+                            <i data-lucide="file-code"></i>
+                            <span class="badge">XML</span>
+                        </div>
+                        <div class="export-meta">
+                            <h4>Markup Node Tree</h4>
+                            <p>Hierarchical weather tree for API integrations.</p>
+                        </div>
+                        <a href="/download_xml" class="btn-download" id="btn-xml" download>
+                            <i data-lucide="download"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Designed with ❤️ for premium weather intelligence. All operations processed locally.</p>
+        </footer>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

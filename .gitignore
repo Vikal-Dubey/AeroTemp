@@ -1,0 +1,22 @@
+# Environment variable files containing secrets
+.env
+
+# Python virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local generated data files
+weather_data.csv
+weather_data.xlsx
+weather_data.xml
+
+# IDE config files
+.vscode/
+.idea/
